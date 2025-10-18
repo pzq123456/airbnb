@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>香港租房 MapLibre 高性能可视化</title>
+    <link href="https://unpkg.com/maplibre-gl@4.3.2/dist/maplibre-gl.css" rel="stylesheet" />
+    <link rel="stylesheet" href="./style.css">
+</head>
+
+<body>
+    <h1>🇭🇰 香港租房地图：价格热力点 (MapLibre GL JS)</h1>
+
+    <div id="controls">
+        <label for="room-type-filter">房型选择：</label>
+        <select id="room-type-filter">
+            <option value="all">所有房型</option>
+        </select>
+
+        <label for="min-rating">最低评分 (≥)：</label>
+        <input type="number" id="min-rating" value="4.0" min="0" max="5" step="0.1" style="width: 50px;">
+
+        <button onclick="applyFilters()">应用筛选 / 更新地图</button>
+        <p style="font-size: 0.9em; color: #555;">点的**颜色**代表**日均价格**，**大小**代表**评分**！</p>
+    </div>
+
+    <div id="map"></div>
+    <div id="legend">
+    </div>
+
+    <script src="https://unpkg.com/maplibre-gl@4.3.2/dist/maplibre-gl.js"></script>
+    <script src="https://unpkg.com/papaparse@5.4.1/papaparse.min.js"></script>
+    <script src="main.js"></script>
+</body>
+
+</html>
